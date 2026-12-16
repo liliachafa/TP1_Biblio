@@ -14,7 +14,7 @@ private:
     Date date_;
     int ISBN_;
     Lecteur lecteur_;
-    bool dispo=true ;
+    bool dispo_=true ;
     
 public:
     Livre(const std::string& titre, const Auteur& auteur, const std::string& langue, const std::string& genre, Date date, int ISBN, Lecteur lecteur);
@@ -28,5 +28,7 @@ public:
     bool dispo() const;
     void setLecteur(const Lecteur& lecteur) ;
 };
+    bool emprunterLivre(Livre& livre, const Lecteur& lecteur);
+    bool restituerLivre(Livre& livre, const Lecteur& lecteur);
 
 #endif

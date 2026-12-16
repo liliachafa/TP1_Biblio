@@ -23,16 +23,37 @@ Date Livre::date() const {
 int Livre::ISBN() const {
     return ISBN_;
 }
+
 const Lecteur& Livre::lecteur() const {
     return lecteur_;
-}   
-bool Livre::dispo() {
-    return lecteur.id()==0;
+} 
+
+bool Livre::dispo() const {
+    return dispo_;
 }
+
 void Livre::setLecteur(const Lecteur& newLecteur){
     lecteur_=newLecteur;
+    dispo_=false;
 }
-bool emprunterLivre(const Livre& livre, const Lecteur& lecteur){
-    if (livre.dispo()==true && )
 
+bool emprunterLivre(Livre& livre, const Lecteur& lecteur){
+    if (livre.dispo()==false || lecteur.id()==0 ){
+        return false;
+    }
+    else{
+        livre.setLecteur(lecteur);
+        return true;
+    }
+}
+
+bool restituerLivre(Livre& livre, const Lecteur& lecteur){
+    if ( livre.dispo()==true || livre.lecteur().id()!=lecteur.id() ){
+        return false;
+    }
+    else{
+            livre.setLecteur(Lecteur());
+        //utiliser null ou alors le id
+            return true;
+    }
 }
