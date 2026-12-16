@@ -14,7 +14,7 @@ private:
     Date date_;
     int ISBN_;
     Lecteur lecteur_;
-    //bool dispo=true ;
+    bool dispo=true ;
     
 public:
     Livre(const std::string& titre, const Auteur& auteur, const std::string& langue, const std::string& genre, Date date, int ISBN, Lecteur lecteur);
